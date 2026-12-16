@@ -46,8 +46,8 @@ description: |
       host-key="$(ssh-keyscan $(snap get hintertuer remote-host))"
   ```
 
-  Make sure to verify that the host key is correct and matches the intended remote
-  host before use:
+  Make sure to verify that the host key is correct and matches the intended
+  remote host before use:
 
   ```sh
   snap get hintertuer host-key
@@ -62,8 +62,8 @@ description: |
   snap set hintertuer ssh-key="id_ecdsa"
   ```
 
-  The public key will need to be added to the `.ssh/authorized_keys` files on the
-  remote host. View it with the following command:
+  The public key will need to be added to the `.ssh/authorized_keys` files on
+  the remote host. View it with the following command:
 
   ```sh
   cat /var/snap/hintertuer/common/"$(snap get hintertuer ssh-key)".pub
@@ -85,10 +85,8 @@ parts:
   hintertuer:
     plugin: nil
     source: src
-    build-packages:
-      - shellcheck
-    stage-packages:
-      - openssh-client
+    build-packages: [shellcheck]
+    stage-packages: [openssh-client]
     override-build: |
       shellcheck "${CRAFT_PART_BUILD}"/hintertuer
 
@@ -101,5 +99,4 @@ apps:
     daemon: simple
     restart-condition: always
     restart-delay: 10s
-    plugs:
-      - network-bind
+    plugs: [network-bind]
